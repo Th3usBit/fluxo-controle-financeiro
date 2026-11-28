@@ -4,6 +4,11 @@ updates:
     directory: /server
     schedule:
       interval: monthly
+    ignore:
+      # Versões maiores (como TypeScript 7 e ESLint 10) mudam a API e quebram o lint e o build.
+      # Elas são feitas à mão e testadas antes; aqui entram só correções e versões menores.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       dependencias:
         patterns: ["*"]
@@ -12,6 +17,11 @@ updates:
     directory: /web
     schedule:
       interval: monthly
+    ignore:
+      # Versões maiores (como TypeScript 7 e ESLint 10) mudam a API e quebram o lint e o build.
+      # Elas são feitas à mão e testadas antes; aqui entram só correções e versões menores.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       dependencias:
         patterns: ["*"]
